@@ -33,7 +33,7 @@ hero:
       internships and collaborations.
 
 # The 3D sculpture on the right: protein  or  dna
-sculpture: protein
+sculpture: dna
 
 # Optional: use a black-and-white photo instead of the sculpture.
 # Upload it to the "images" folder, e.g.  photo: images/dinesh.jpg
