@@ -1,0 +1,286 @@
+# =====================================================================
+#  YOUR PORTFOLIO CONTENT
+#  This is the ONLY file you need to edit. Change the text after a colon,
+#  click "Commit changes" on GitHub, and the site updates in ~1 minute.
+#
+#  Simple rules:
+#   • Keep the spaces at the start of each line exactly as they are.
+#   • Lines starting with # are notes for you; the website ignores them.
+#   • If your text contains a colon ( : ), wrap it in quotes: "like: this"
+#   • Inside [square brackets], commas separate items. If one item has its
+#     own commas, put it in quotes: ["R (dplyr, ggplot2)", Python]
+#   • To add another project/job/etc., copy an existing block (from its
+#     "- " line down to just before the next "- ") and paste it below.
+#   • To hide a section, make its list empty, e.g.  testimonials: []
+# =====================================================================
+
+# ---------- TOP OF THE PAGE ----------
+logo: Dinesh Pradhan
+
+# The three big lines on the first screen, each with a short paragraph.
+hero:
+  - title: Dinesh Pradhan
+    text: >
+      Bioinformatics MS student at Northeastern University. I build
+      reproducible pipelines that turn sequencing data into biological insight.
+  - title: 3.94 GPA
+    text: >
+      Master of Science in Bioinformatics, with coursework in transcriptomics,
+      genomics, biostatistics and machine learning.
+  - title: Boston, MA
+    text: >
+      Research Assistant at the Ondrechen Lab, and open to research roles,
+      internships and collaborations.
+
+# The 3D sculpture on the right: protein  or  dna
+sculpture: protein
+
+# Optional: use a black-and-white photo instead of the sculpture.
+# Upload it to the "images" folder, e.g.  photo: images/dinesh.jpg
+photo: ""
+
+# ---------- CONTACT DETAILS ----------
+email: pradhan.din@northeastern.edu
+phone: "+1 (857) 351-5078"
+location: Boston, MA
+cv: ""                             # e.g. files/Dinesh_Pradhan_CV.pdf
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/your-profile   # ← put your real link
+  - label: GitHub
+    url: https://github.com/Dineshp1302
+
+# ---------- ABOUT ----------
+about: |
+  I came to bioinformatics from the bench. During my BTech in biotechnology
+  I extracted DNA from foraminifera, ran PCR and cloning, and learned how much
+  a result depends on the protocol behind it.
+
+  Now I bring that same care to computation: benchmarking pipelines, validating
+  every number against an independent check, and building workflows that
+  anyone can rerun on an HPC cluster and get the same answer.
+
+facts:
+  - value: "5"
+    label: End-to-end research projects
+  - value: "2"
+    label: Interactive analysis dashboards
+  - value: "2"
+    label: Research labs, in the US and India
+  - value: "1"
+    label: Co-authored review article
+
+# ---------- PROJECTS ----------
+# visual: the auto-drawn picture in the project view. One of:
+#   denoise, umap, bars, alignment, heatmap, volcano
+# image: optional screenshot instead, e.g. images/project1.png
+projects:
+  - name: Discrete Diffusion for Conditional RNA Sequence Generation
+    category: Generative models, deep learning
+    dates: ""
+    visual: denoise
+    image: ""                      # e.g. images/rna-diffusion-fig1.png
+    tags: [PyTorch, Transformers, Diffusion, HPC]
+    summary: >
+      A masked (absorbing-state) discrete diffusion model that generates RNA
+      sequences and can hold chosen motifs fixed while filling in the context
+      around them, benchmarked against non-neural baselines on quality and speed.
+    highlights:
+      - The only method tested that captured positional composition and motif structure at once, with 5-mer JS divergence 12× better than an order-3 Markov chain and at the held-out ceiling.
+      - Built a bidirectional transformer denoiser (866,820 parameters) and found quality saturates at about 50 sampling steps; T=10 is 5× faster for 1.7× worse divergence.
+      - Conditional generation retained 100% of clamped motifs, with quality scored only on the free positions.
+      - Showed that confidence-based (MaskGIT-style) decoding distorts the output distribution, scoring 14× worse than random-order unmasking on 3-mer divergence.
+      - Used a below-chance motif-infilling test and an entropy decomposition to prove the first corpus could not measure context learning, then rebuilt it so the test is sharp.
+    links:
+      - label: View code
+        url: https://github.com/Dineshp1302/rna-diffusion
+
+  - name: Variant-Aware Off-Target Screening for Antisense Oligonucleotides
+    category: Genomics, drug safety
+    dates: Jan 2026 – May 2026
+    visual: alignment
+    image: ""
+    tags: [Python, Bowtie2, gnomAD, SLURM]
+    summary: >
+      A Python pipeline that screens ~20-nt ASO candidates against GRCh38 and
+      re-scores off-targets under common gnomAD variants, flagging
+      population-specific risks that reference-only screens miss.
+    highlights:
+      - Independently recomputed all 2,282 mismatch counts against aligner output with 100% agreement, and unit-tested the error-prone coordinate transforms.
+      - Scored off-targets by mismatch position, since RNase H1 cleavage needs a well-formed duplex at the oligo's centre. This split candidates hitting the same gene (RBBP8) into risk scores from 3.1 to 255.9.
+      - Reproducible reruns on a SLURM cluster with pinned Conda environments and one config file for every path and parameter.
+    links:
+      - label: View code
+        url: https://github.com/Dineshp1302   # ← change to this project's repo
+
+  - name: Cross-Pipeline Benchmarking of RNA-seq Quantification
+    category: Transcriptomics, benchmarking
+    dates: Sep 2025 – Dec 2025
+    visual: bars
+    image: ""
+    tags: [STAR, HISAT2, Salmon, RSEM, Nextflow]
+    summary: >
+      Benchmarked four RNA-seq pipelines and found up to 15% variation in
+      transcript counts driven by tool choice rather than biology.
+    highlights:
+      - Validated quantification accuracy against ERCC spike-in controls and used PCA to test whether sample clustering stayed consistent across pipelines.
+      - Built automated Snakemake and Nextflow workflows on HPC so every pipeline ran on identical inputs and parameters.
+      - Turned the results into best-practice recommendations for multi-platform data integration.
+    links:
+      - label: View code
+        url: https://github.com/Dineshp1302   # ← change to this project's repo
+
+  - name: Single-Cell Profiling of Pancreatic Beta Cells in Type 2 Diabetes
+    category: Single-cell, disease biology
+    dates: Jan 2025 – Apr 2025
+    visual: umap
+    image: ""
+    tags: [Nextflow, STAR, featureCounts, R]
+    summary: >
+      A reproducible scRNA-seq pipeline replicating and extending
+      Segerstolpe et al. (Cell Metabolism, 2016) on healthy and T2D donors.
+    highlights:
+      - Processed 142 beta cells (ENA PRJEB15401), filtering 62,710 genes to the 16,361 expressed in at least 5 cells.
+      - Found significantly reduced INS expression in T2D beta cells (p < 0.001); GSEA recovered T2D and insulin-resistance pathways.
+      - An L1-regularised logistic regression selected 15 predictive genes, 9 of them known T2D risk loci including GCK, CDKAL1, KCNJ11 and SLC30A8.
+    links:
+      - label: View code
+        url: https://github.com/Dineshp1302   # ← change to this project's repo
+
+  # Delete this block if you don't want the glioma project on your site.
+  - name: Multi-Modal Glioma Tumour Classification
+    category: Machine learning, precision medicine
+    dates: Jan 2026 – Apr 2026
+    visual: heatmap
+    image: ""
+    tags: [R, TCGA, Random forest, Ensembles]
+    summary: >
+      An ML pipeline in R integrating clinical and mutation data from TCGA
+      to classify glioma subtypes in one predictive framework.
+    highlights:
+      - Used PCA and UMAP for dimensionality reduction and DEG analysis to find subtype-distinguishing markers.
+      - Compared logistic regression, random forest and C5.0, then built a heterogeneous ensemble that beat each model on F1, precision and recall.
+    links: []
+
+# ---------- INTERACTIVE DASHBOARDS ----------
+# screen: the auto-drawn app picture. One of:  survival, volcano
+# image: optional real screenshot instead, e.g. images/biostat.png
+# demo: paste the live link here when it's ready; the button appears by itself.
+dashboards:
+  - name: Biostatistics Dashboard
+    category: R Shiny, biostatistics
+    dates: ""
+    screen: survival
+    image: ""
+    summary: >
+      An interactive dashboard for everyday biostatistics. Upload a spreadsheet
+      and get descriptive statistics, group comparisons, survival analysis and
+      regression in a few clicks, with no coding.
+    features:
+      - An adjustable significance level (α from 0.001 to 0.20) updates every verdict, p-value and confidence interval live.
+      - Welch's t-test, Mann–Whitney, ANOVA, Kruskal–Wallis, chi-square and automatic Fisher's exact test for small counts.
+      - Kaplan–Meier curves with number-at-risk, log-rank test and Cox hazard ratios; linear and logistic regression with forest plots.
+      - Validated on the NCCTG lung cancer trial, matching the R survival package (log-rank χ² = 10.33, HR 0.59).
+    tags: [R, Shiny, survival, ggplot2, bslib]
+    code: https://github.com/Dineshp1302/biostat-dashboard
+    demo: ""
+
+  - name: DESeq2 Shiny Explorer
+    category: R Shiny, RNA-seq
+    dates: ""
+    screen: volcano
+    image: ""
+    summary: >
+      An interactive app for RNA-seq differential expression. Upload a raw count
+      matrix and a sample sheet, choose the groups to compare, and explore DESeq2
+      results without writing code.
+    features:
+      - Interactive volcano, MA and PCA plots with hover details for every gene.
+      - Live filtering with adjusted p-value and log2 fold-change sliders, without rerunning the analysis.
+      - Compare any groups in the sample sheet and download the significant genes as CSV.
+      - Ships with a real colorectal cancer dataset (GEO GSE50760, 54 samples from 18 patients).
+    tags: [R, Shiny, DESeq2, plotly, Bioconductor]
+    code: https://github.com/Dineshp1302/rnaseq-de-explorer
+    demo: ""
+
+# ---------- RESEARCH EXPERIENCE ----------
+experience:
+  - role: Research Assistant
+    organization: Ondrechen Lab, Northeastern University
+    location: Boston, MA
+    dates: Jul 2026 – Present
+    points:
+      - Annotate candidate functional binding residues in dsRNA-binding proteins using POOL, a machine learning method, producing residue-level labels with lab researchers.
+      - Identify homologs of protein binding domains with BLAST to support conservation-based functional annotation.
+
+  - role: Research Intern
+    organization: Agharkar Research Institute
+    location: Pune, India
+    dates: Jan 2024 – May 2024
+    points:
+      - Ran controlled side-by-side comparisons of 5 nucleic acid extraction protocols on low-input samples to find the most reproducible method.
+      - Performed PCR, gel electrophoresis, molecular cloning and Sanger prep to generate DNA barcodes for species-level identification of foraminifera.
+      - Used light and scanning electron microscopy for morphological identification alongside molecular barcoding.
+      - Conducted eDNA analysis on Antarctic and soil samples, and kept traceable protocols in an Electronic Lab Notebook.
+
+# ---------- HOW I WORK ----------
+process:
+  - step: Question
+    text: Frame the biological question and design the comparison.
+  - step: Data
+    text: Source, QC and curate public or lab datasets.
+  - step: Pipeline
+    text: Build reproducible workflows that run on HPC.
+  - step: Analysis
+    text: Statistics, differential expression and machine learning.
+  - step: Interpret
+    text: Turn results into biology and clear figures.
+
+# ---------- SKILLS ----------
+skills:
+  - group: Programming & data
+    items: ["R (dplyr, ggplot2, Shiny)", "Python (pandas, NumPy, scikit-learn, PyTorch)", Bash, Linux, Jupyter]
+  - group: Genomics & transcriptomics
+    items: [Bulk RNA-seq, scRNA-seq, Variant calling, Amplicon sequencing, Alignment & quantification, Differential expression]
+  - group: Bioinformatics tools
+    items: [STAR, HISAT2, Bowtie2, Salmon, RSEM, featureCounts, htseq-count, Samtools, GATK, BLAST, Seurat, DESeq2]
+  - group: Machine learning & statistics
+    items: [Regression, Classification, Random forest, Ensemble methods, Feature engineering, PCA, t-SNE, UMAP, Hypothesis testing]
+  - group: Workflows & compute
+    items: [Nextflow, Snakemake, Docker, Singularity, Conda, Git/GitHub, HPC (SLURM), AWS, pytest]
+  - group: Databases
+    items: [NCBI, GEO, ENA, UniProt, PDB, KEGG, ENCODE, TCGA, GTEx, gnomAD, DrugBank]
+  - group: Wet lab
+    items: [PCR, Nucleic acid extraction, Gel electrophoresis, Molecular cloning, Sanger prep, DNA barcoding, Light microscopy, SEM, ELN]
+
+# ---------- EDUCATION ----------
+education:
+  - degree: MS in Bioinformatics
+    school: Northeastern University, Boston
+    dates: Jan 2025 – Dec 2027
+    grade: "GPA 3.94 / 4.00"
+    coursework: [Bioinformatics Programming, Biostatistics, Transcriptomics, Genomics, Machine Learning, Omics]
+  - degree: BTech in Biotechnology
+    school: D. Y. Patil University, Mumbai
+    dates: Nov 2020 – Jul 2024
+    grade: "CGPA 7.19 / 10"
+    coursework: [Bioinformatics, Molecular Biology, Genetics, Drug Discovery, Biochemistry, Immunology]
+
+# ---------- PUBLICATIONS ----------
+publications:
+  - title: Advancing foraminifera research through integration of traditional morphology with DNA barcoding and metabarcoding techniques
+    authors: Kaushik, T., et al.
+    venue: Review article, Paleontology Survey, Delhi University
+    year: 2024
+    url: ""
+
+# ---------- KIND WORDS (testimonials) ----------
+# Add real quotes from professors, supervisors or teammates. Example:
+#  - quote: Dinesh is meticulous and a pleasure to work with.
+#    name: Prof. Jane Doe
+#    role: Supervisor, Example Lab
+testimonials: []
+
+# ---------- CONTACT SECTION ----------
+contact_heading: Let's work together.
+contact_note: I'm open to research roles, internships and collaborations in genomics and computational biology.
