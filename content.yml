@@ -75,6 +75,27 @@ facts:
 #   denoise, umap, bars, alignment, heatmap, volcano
 # image: optional screenshot instead, e.g. images/project1.png
 projects:
+  - name: Trustworthy Procedure Understanding from Noisy Hand Tracking
+    category: Machine learning, computer vision
+    dates: ""
+    visual: heatmap
+    image: ""
+    tags: [PyTorch, BiGRU, Calibration, Streamlit, HPC]
+    summary: >
+      A system that watches multi-step procedures through 3D hand tracking alone,
+      identifies the current step, flags mistakes and knows when not to trust
+      itself. Built on Assembly101 as a stand-in for hands-on lab work, and
+      tested only on toys never seen in training.
+    highlights:
+      - Recognised the current step with 71.9% frame accuracy (F1@25 45.5, vs 9.1 for always guessing the most common step); order-aware Viterbi decoding added 5.7 F1 points, improving all 3 seeds.
+      - Calibrated confidence with temperature scaling, cutting calibration error from 8.5% to 3.0%; an abstention threshold set on validation for 85% accuracy delivered exactly 85.0% on unseen test toys.
+      - Under 20% simulated hand occlusion the model answered less often but kept 84.8% accuracy, so it knows when it is struggling.
+      - Flagged mistakes from hand data alone with AUPRC 69.2 against a 19.3% base rate, catching 82% of unnecessary actions; identified and removed a leaky feature that falsely inflated AUROC to 96.7.
+      - Found and logged 29 label issues and physically impossible tracking frames, with every cleaning rule unit-tested, and built a Streamlit demo showing step timelines, confidence and mistake flags.
+    links:
+      - label: View code
+        url: https://github.com/Dineshp1302/trustworthy-procedure-understanding
+        
   - name: Discrete Diffusion for Conditional RNA Sequence Generation
     category: Generative models, deep learning
     dates: ""
